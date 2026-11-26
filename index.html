@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>OMG — Talk to someone new</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">OI</span><span>OMG</span></a>
+    <span class="online-pill"><i></i> Random chat</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow">MEET SOMEONE NEW</div>
+      <h1>Good conversations<br><span>start anywhere.</span></h1>
+      <p>Connect randomly with people and have a friendly conversation.</p>
+      <div class="settings">
+        <label for="country">Match preference</label>
+        <select id="country">
+          <option value="Any">🌍 Any country</option>
+          <option value="India">🇮🇳 India</option>
+        </select>
+        <label class="checkline"><input id="adult" type="checkbox"> I confirm I am 18 or older</label>
+        <button id="start" class="primary">Start chatting <span>→</span></button>
+        <p class="hint">Camera and microphone permissions are requested when you start video chat.</p>
+      </div>
+      <div class="safety-note"><span>🛡️</span><div><b>Stay safe</b><br>Never share passwords, financial details, your home address, or other private information.</div></div>
+    </section>
+
+    <section class="chat-shell" aria-label="Random chat">
+      <div class="video-grid">
+        <div class="video-card">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <div class="video-label"><span class="dot"></span> Stranger</div>
+          <div id="remotePlaceholder" class="video-placeholder"><div class="avatar">?</div><b>Waiting for a match</b><small>Your next conversation is one click away.</small></div>
+        </div>
+        <div class="video-card self-card">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <div class="video-label">You</div>
+          <div id="localPlaceholder" class="video-placeholder"><div class="avatar you">☺</div><b>Your camera preview</b><small>It appears here when you start.</small></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="mic" class="tool" disabled title="Toggle microphone">🎙 <span>Mic</span></button>
+        <button id="camera" class="tool" disabled title="Toggle camera">📷 <span>Camera</span></button>
+        <button id="next" class="next" disabled>Next person ↗</button>
+        <button id="report" class="tool report" disabled title="Report current user">⚑ <span>Report</span></button>
+      </div>
+      <div class="chat-area">
+        <div class="chat-heading"><div><b>Text chat</b><small id="status">Ready when you are</small></div><span class="secure">● Private connection</span></div>
+        <div id="messages" class="messages"><div class="system-message">Welcome! Start chatting to find a random partner.</div></div>
+        <form id="messageForm" class="composer">
+          <input id="messageInput" maxlength="1000" placeholder="Type a message…" autocomplete="off" disabled>
+          <button id="send" disabled aria-label="Send message">➤</button>
+        </form>
+      </div>
+      <div class="disclaimer">By using this service, you agree to be respectful. Video is peer-to-peer; this starter does not record calls.</div>
+    </section>
+  </main>
+  <footer>OMG · Be kind. Be safe. · <span>18+ only</span></footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
